@@ -1,8 +1,11 @@
 # Quant FX Research
 
+![Python](https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white) ![Tests](https://img.shields.io/badge/tests-91%20passed-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue)
+
 A small research platform for testing systematic trading strategies honestly: real tick data, broker-measured costs, a backtester reconciled against MetaTrader 5, and a pre-registered validation gate that every strategy has to pass.
 
-The main result is negative, and that is the point. Four intraday strategies failed the gate; one daily trend strategy showed a real but small edge that does not clear the consistency bar. Nothing here is financial advice.
+> **Current verdict: no strategy passed the gate.** Four intraday strategies failed it and one daily trend strategy showed a small edge below the consistency bar. Nothing here is financial advice.
+
 
 ## The problem
 
