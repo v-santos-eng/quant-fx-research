@@ -10,13 +10,13 @@ Retail backtests usually look good because of what they leave out: spread and sw
 
 ## What it does
 
-- **Data**: downloads Dukascopy ticks, builds bars at several timeframes and reports data quality (`research/download_dukascopy.py`, `bars.py`, `quality_report.py`).
-- **Costs**: samples live spreads and reads swap and contract specs from the broker instead of assuming them (`spread_sampler.py`, `spread_model.py`, `costs.py`).
-- **Backtester**: reconciled trade by trade against a reference Expert Advisor running in MT5 (`backtester.py`, `reconcile.py`, `mt5/reference_ea.mq5`).
-- **Validation**: combinatorial purged cross-validation, probabilistic and deflated Sharpe ratio, Monte Carlo drawdown envelopes (`cv.py`, `validation.py`, `montecarlo.py`).
-- **Attempt registry**: every tested variant is recorded, so the deflated Sharpe ratio counts all trials and not only the reported one (`attempt_registry.py`).
-- **Strategies tested**: Donchian trend, opening-range breakout, ORB with an ML meta-label filter, intraday mean reversion, daily time-series momentum (`orb.py`, `meanrev.py`, `tsmom.py`, `run_*.py`).
-- **Operations**: a local monitor page and Telegram notifications (`monitor_server.py`, `notify.py`).
+- Downloads Dukascopy ticks, builds bars at several timeframes and reports data quality (`research/download_dukascopy.py`, `bars.py`, `quality_report.py`).
+- Samples live spreads and reads swap and contract specs from the broker instead of assuming them (`spread_sampler.py`, `spread_model.py`, `costs.py`).
+- Backtester reconciled trade by trade against a reference Expert Advisor running in MT5 (`backtester.py`, `reconcile.py`, `mt5/reference_ea.mq5`).
+- Combinatorial purged cross-validation, probabilistic and deflated Sharpe ratio, Monte Carlo drawdown envelopes (`cv.py`, `validation.py`, `montecarlo.py`).
+- Every tested variant is recorded, so the deflated Sharpe ratio counts all trials and not only the reported one (`attempt_registry.py`).
+- Strategies tested: Donchian trend, opening-range breakout, ORB with an ML meta-label filter, intraday mean reversion, daily time-series momentum (`orb.py`, `meanrev.py`, `tsmom.py`, `run_*.py`).
+- A local monitor page and Telegram notifications (`monitor_server.py`, `notify.py`).
 
 ## Results
 
@@ -42,7 +42,7 @@ Python 3.14 · pandas · NumPy · PyArrow · PyYAML · pytest · MetaTrader5 · 
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-pytest                      # 87 tests, no broker or data needed (test_monitor needs psutil)
+pytest                      # 91 tests, no broker or data needed (test_monitor needs psutil)
 ```
 
 To reproduce the experiments you need market data and, for the reconciliation and cost sampling, Windows with an MT5 terminal:
